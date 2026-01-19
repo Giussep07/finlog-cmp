@@ -11,4 +11,6 @@
     <string name="transactions">Transactions</string>
     <string name="credit_cards">Credit cards</string>
     <string name="profile">Profile</string>
+    <string name="general">General</string>
+    <string name="categories">Categories</string>
 </resources>

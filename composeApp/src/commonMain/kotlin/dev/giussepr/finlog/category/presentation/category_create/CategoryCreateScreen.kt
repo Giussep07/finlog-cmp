@@ -1,4 +1,4 @@
-package dev.giussepr.finlog.profile
+package dev.giussepr.finlog.category.presentation.category_create
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -7,11 +7,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 @Composable
-fun ProfileScreen() {
+fun CategoryCreateScreen(modifier: Modifier = Modifier) {
     Column(
         modifier = Modifier
             .fillMaxSize()
     ) {
-        Text(text = "Profile Screen")
+        Text(text = "Create category screen")
     }
 }

@@ -24,7 +24,7 @@ fun FinlogBottomBar(navController: NavController) {
             BottomBarRoute.Home,
             BottomBarRoute.Transactions,
             BottomBarRoute.CreditCards,
-            BottomBarRoute.Profile
+            BottomBarRoute.CategoryList
         )
     }
 
