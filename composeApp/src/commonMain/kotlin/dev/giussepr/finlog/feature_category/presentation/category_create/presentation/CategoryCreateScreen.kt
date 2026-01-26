@@ -160,20 +160,31 @@ private fun IconGrid(
         val rowIcons = uiState.defaultIcons.getValue(row)
         rowIcons.forEach { icon ->
             val isSelected = uiState.iconSelected == icon
+            val isCustomIcon = icon == CUSTOM_ICON_NAME
 
-            val backgroundColor = if (isSelected) {
-                MaterialTheme.extendedColors.selectedIcon
-            } else {
-                MaterialTheme.extendedColors.unSelectedIcon
+            val backgroundColor = when {
+                isSelected -> MaterialTheme.colorScheme.primaryContainer
+                isCustomIcon -> Color.Transparent
+                else -> MaterialTheme.colorScheme.surfaceContainerHigh
+            }
+
+            val iconColor = when {
+                isSelected -> MaterialTheme.colorScheme.onPrimaryContainer
+                else -> MaterialTheme.colorScheme.onSurfaceVariant
             }
 
             Box(
                 modifier = Modifier
                     .weight(1f)
-                    .size(42.dp)
+                    .size(48.dp)
                     .clip(CircleShape)
                     .background(backgroundColor)
-                    .then(if (icon == CUSTOM_ICON_NAME) Modifier.dashedBorder() else Modifier)
+                    .then(
+                        if (icon == CUSTOM_ICON_NAME)
+                            Modifier
+                                .dashedBorder(MaterialTheme.colorScheme.onBackground)
+                        else Modifier
+                    )
                     .clickable(onClick = {
                         onIconClick(icon)
                     })
@@ -186,7 +197,7 @@ private fun IconGrid(
                             .align(Alignment.Center),
                         imageVector = Icons.Outlined.Add,
                         contentDescription = null,
-                        tint = Color(0xFF0C0C0C)
+                        tint = MaterialTheme.colorScheme.onBackground
                     )
                 } else {
                     Icon(
@@ -195,7 +206,7 @@ private fun IconGrid(
                             .align(Alignment.Center),
                         imageVector = IconResolver.resolve(icon),
                         contentDescription = null,
-                        tint = Color(0xFF0C0C0C)
+                        tint = iconColor
                     )
                 }
             }
@@ -233,7 +244,7 @@ private fun ColorGrid(
                     .size(42.dp)
                     .clip(CircleShape)
                     .background(backgroundColor)
-                    .then(if (isCustomColor) Modifier.dashedBorder() else Modifier)
+                    .then(if (isCustomColor) Modifier.dashedBorder(MaterialTheme.colorScheme.onBackground) else Modifier)
                     .clickable(onClick = {
                         onColorClick(color)
                     })
@@ -258,7 +269,7 @@ private fun ColorGrid(
                                 .align(Alignment.Center),
                             imageVector = Icons.Outlined.Shuffle,
                             contentDescription = null,
-                            tint = Color(0xFF0C0C0C)
+                            tint = MaterialTheme.colorScheme.onBackground
                         )
                     }
                 }
@@ -267,10 +278,10 @@ private fun ColorGrid(
     }
 }
 
-private fun Modifier.dashedBorder() = drawBehind {
+private fun Modifier.dashedBorder(color: Color) = drawBehind {
     val pathEffect = PathEffect.dashPathEffect(floatArrayOf(10f, 10f), 0f)
     drawRoundRect(
-        color = Color.Black,
+        color = color,
         style = Stroke(width = 3.dp.toPx(), pathEffect = pathEffect),
         cornerRadius = CornerRadius(42.dp.toPx())
     )
