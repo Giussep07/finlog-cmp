@@ -97,6 +97,47 @@ fun CategoryCreateScreen(
                 ),
                 onKeyboardAction = KeyboardActionHandler {
                     keyboard?.hide()
+                },
+                leadingIcon = if (uiState.iconSelected.isNotEmpty()) {
+                    {
+                        val selectedColor =
+                            if (uiState.colorSelected == CUSTOM_ICON_NAME && uiState.shuffleColor.isNotEmpty())
+                                uiState.shuffleColor.hexToColor()
+                            else
+                                uiState.colorSelected.hexToColor()
+
+                        val color = if (uiState.colorSelected.isNotEmpty()) {
+                            selectedColor.copy(alpha = 0.1f)
+                        } else {
+                            MaterialTheme.colorScheme.surfaceContainerHigh
+                        }
+
+                        val iconColor = if (uiState.colorSelected.isNotEmpty()) {
+                            selectedColor
+                        } else {
+                            MaterialTheme.colorScheme.onSurfaceVariant
+                        }
+
+                        Box(
+                            modifier = Modifier
+                                .size(32.dp)
+                                .clip(CircleShape)
+                                .background(color)
+                                .padding(5.dp),
+                            contentAlignment = Alignment.Center
+                        ) {
+                            Icon(
+                                modifier = Modifier,
+                                imageVector = IconResolver.resolve(
+                                    uiState.iconSelected
+                                ),
+                                contentDescription = null,
+                                tint = iconColor
+                            )
+                        }
+                    }
+                } else {
+                    null
                 }
             )
         }
@@ -339,7 +380,8 @@ private fun Preview() {
                     CUSTOM_ICON_NAME
                 )
             ),
-            colorSelected = "#eabb40"
+            iconSelected = "fastfood",
+            colorSelected = "#77D47E"
         )
 
         CategoryCreateScreen(
