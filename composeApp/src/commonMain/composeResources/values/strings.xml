@@ -13,4 +13,8 @@
     <string name="profile">Profile</string>
     <string name="general">General</string>
     <string name="categories">Categories</string>
+    <string name="category_name">Category name</string>
+    <string name="icon">Icon</string>
+    <string name="create_category">Create category</string>
+    <string name="color">Color</string>
 </resources>

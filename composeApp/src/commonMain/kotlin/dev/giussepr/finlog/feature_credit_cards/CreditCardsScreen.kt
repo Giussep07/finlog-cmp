@@ -1,4 +1,4 @@
-package dev.giussepr.finlog.credit_cards
+package dev.giussepr.finlog.feature_credit_cards
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize

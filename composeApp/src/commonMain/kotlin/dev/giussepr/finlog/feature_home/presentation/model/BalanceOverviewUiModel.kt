@@ -1,4 +1,4 @@
-package dev.giussepr.finlog.home.presentation.model
+package dev.giussepr.finlog.feature_home.presentation.model
 
 data class BalanceOverviewUiModel(
     val period: String,

@@ -1,6 +1,6 @@
 @file:OptIn(ExperimentalMaterial3Api::class)
 
-package dev.giussepr.finlog.home.presentation
+package dev.giussepr.finlog.feature_home.presentation
 
 import androidx.compose.foundation.background
 import androidx.compose.foundation.layout.Arrangement
@@ -40,7 +40,7 @@ import androidx.compose.ui.text.font.FontWeight
 import androidx.compose.ui.unit.dp
 import dev.giussepr.finlog.core.theme.FinlogTheme
 import dev.giussepr.finlog.core.theme.extendedColors
-import dev.giussepr.finlog.home.presentation.model.BalanceOverviewUiModel
+import dev.giussepr.finlog.feature_home.presentation.model.BalanceOverviewUiModel
 import finlog.composeapp.generated.resources.Res
 import finlog.composeapp.generated.resources.balance
 import finlog.composeapp.generated.resources.balance_overview

@@ -76,13 +76,19 @@ val surfaceContainerHighestDark = Color(0xFF313539)
 // Custom colors
 val green = Color(0xFF2ECC71)
 val red = Color(0xFFE74C3C)
+val unSelectedIconColor = Color(0xFFEFF2F1)
+val selectedIconColor = Color(0xFFC7DFE0)
 
 data class ExtendedColors(
     val income: Color,
-    val expense: Color
+    val expense: Color,
+    val unSelectedIcon: Color = unSelectedIconColor,
+    val selectedIcon: Color = selectedIconColor,
 )
 
 val DefaultExtendedColors = ExtendedColors(
     income = green,
-    expense = red
+    expense = red,
+    unSelectedIcon = unSelectedIconColor,
+    selectedIcon = selectedIconColor,
 )

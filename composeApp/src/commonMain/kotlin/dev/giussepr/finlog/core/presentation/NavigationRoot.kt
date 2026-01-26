@@ -10,13 +10,17 @@ import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
-import dev.giussepr.finlog.category.presentation.category_create.CategoryCreateScreen
-import dev.giussepr.finlog.category.presentation.category_list.CategoryListScreen
+import dev.giussepr.finlog.feature_category.presentation.category_create.presentation.CategoryCreateRoot
+import dev.giussepr.finlog.feature_category.presentation.category_list.CategoryListScreen
 import dev.giussepr.finlog.core.presentation.components.FinlogDefaultTopBar
 import dev.giussepr.finlog.core.presentation.components.FinlogBottomBar
-import dev.giussepr.finlog.credit_cards.CreditCardsScreen
-import dev.giussepr.finlog.home.presentation.HomeScreen
-import dev.giussepr.finlog.transactions.TransactionsScreen
+import dev.giussepr.finlog.core.presentation.components.FinlogNavTopBar
+import dev.giussepr.finlog.feature_credit_cards.CreditCardsScreen
+import dev.giussepr.finlog.feature_home.presentation.HomeScreen
+import dev.giussepr.finlog.feature_transactions.TransactionsScreen
+import finlog.composeapp.generated.resources.Res
+import finlog.composeapp.generated.resources.create_category
+import org.jetbrains.compose.resources.stringResource
 
 @OptIn(ExperimentalMaterial3Api::class)
 @Composable
@@ -25,11 +29,21 @@ fun NavigationRoot() {
     val backStackEntry by navController.currentBackStackEntryAsState()
     val currentRoute = backStackEntry?.destination?.route?.toRoute()
 
+    val navTopBarTitle = when (currentRoute) {
+        is Route.CategoryCreate -> Res.string.create_category
+        else -> null
+    }
+
     Scaffold(
         topBar = {
             when (currentRoute) {
                 Route.Home, Route.Transactions, Route.CreditCards, Route.CategoryList -> FinlogDefaultTopBar()
-                else -> Unit
+                else -> FinlogNavTopBar(
+                    title = if (navTopBarTitle != null) stringResource(navTopBarTitle) else "",
+                    onNavigateBack = {
+                        navController.popBackStack()
+                    }
+                )
             }
         },
         bottomBar = {
@@ -68,7 +82,8 @@ fun NavigationRoot() {
             }
 
             composable<Route.CategoryCreate> {
-                CategoryCreateScreen()
+                CategoryCreateRoot(
+                )
             }
         }
     }

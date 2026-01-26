@@ -1,4 +1,4 @@
-package dev.giussepr.finlog.category.presentation.category_create
+package dev.giussepr.finlog.feature_transactions
 
 import androidx.compose.foundation.layout.Column
 import androidx.compose.foundation.layout.fillMaxSize
@@ -7,11 +7,11 @@ import androidx.compose.runtime.Composable
 import androidx.compose.ui.Modifier
 
 @Composable
-fun CategoryCreateScreen(modifier: Modifier = Modifier) {
+fun TransactionsScreen() {
     Column(
         modifier = Modifier
             .fillMaxSize()
     ) {
-        Text(text = "Create category screen")
+        Text(text = "Transactions Screen")
     }
 }

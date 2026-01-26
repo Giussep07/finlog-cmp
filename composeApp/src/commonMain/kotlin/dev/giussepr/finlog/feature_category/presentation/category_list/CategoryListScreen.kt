@@ -1,4 +1,4 @@
-package dev.giussepr.finlog.category.presentation.category_list
+package dev.giussepr.finlog.feature_category.presentation.category_list
 
 import androidx.compose.foundation.layout.Arrangement
 import androidx.compose.foundation.layout.Box
